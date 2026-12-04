@@ -84,7 +84,7 @@ These release screenshots were captured from the signed production APK on the An
 
 ## Decisions and team
 
-See [the design decisions](docs/decisions.md), [the team agreement](TEAM.md) and [the proposal](PROPOSAL.md). The current project requests a solo-work exception; enter your full name and attach the instructor's written approval before submission. Do not invent pair members, reviews or contribution history.
+See [the design decisions](docs/decisions.md), [the team agreement](TEAM.md) and [the proposal](PROPOSAL.md). The team and proposal name Tursunbayev Bakdaulet as the sole contributor. The instructor's written solo-work approval is still pending. Do not invent pair members, reviews or contribution history.
 
 ## Still needed for the course submission
 
@@ -93,7 +93,6 @@ The app code, signed release build and emulator walkthrough are prepared. These 
 - take [the proposal](PROPOSAL.md) to the instructor and record approval or changes;
 - confirm the `sessions` resource fields and verify all CRUD operations in Postman; save the screenshots in the required evidence folder;
 - the confirmed ID `com.baxos.campuscompass` is configured for Android and iOS;
-- the public repository and v1.1.0 GitHub Release are published;
 - attach the instructor's written solo-work decision;
 - install the obfuscated release APK on a real phone over mobile data and save the About screenshot;
 - obtain the earlier v1.0.0 source/build before publishing its GitHub Release; the current workspace only contains v1.1.0;

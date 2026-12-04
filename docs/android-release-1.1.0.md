@@ -31,4 +31,4 @@ The signing keystore is `android/app/upload-keystore.jks`; its local passwords a
 - Save screenshots of the successful Postman CRUD run under `docs/postman/` (the student reports running the collection).
 - Capture About and persistence evidence on a physical phone if required by the instructor.
 - Obtain written instructor approval for individual work and enter the student's full name in `TEAM.md` and `PROPOSAL.md`.
-- The `campus_compass` folder has no `.git` metadata or configured remote. GitHub Releases and a Git history check cannot be completed from this copy. The other local repository `Desktop/Flutter/campus_connect` is a different Lab 1 project and was not changed.
+- The public repository is https://github.com/btursynbayev/campus_compass. Release v1.1.0 is published at https://github.com/btursynbayev/campus_compass/releases/tag/v1.1.0 with the signed arm64 APK and the matching split-symbols archive. Both GitHub asset SHA-256 values match the local files above. v1.0.0 is not published because its original source/build is not present in this project history.
