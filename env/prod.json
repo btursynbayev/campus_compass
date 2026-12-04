@@ -1,0 +1,7 @@
+{
+  "ENV_NAME": "production",
+  "USE_FAKES": false,
+  "BOOKS_HOST": "openlibrary.org",
+  "SESSIONS_HOST": "6b12dc87346a7b14ea757565.mockapi.io",
+  "SESSIONS_PATH": "/sessions"
+}

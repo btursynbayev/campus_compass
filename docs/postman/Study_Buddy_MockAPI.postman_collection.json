@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "Study Buddy — MockAPI CRUD",
+    "description": "Sequentially verifies the sessions collection. POST stores the generated id for later requests. Run in order with Collection Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. List sessions (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}{{sessionsPath}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('GET collection returns 200', () => pm.response.to.have.status(200));",
+              "pm.test('Collection body is a JSON array', () => pm.expect(pm.response.json()).to.be.an('array'))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Create session (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}{{sessionsPath}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman CRUD verification\",\n  \"subject\": \"Computer Science\",\n  \"startsAt\": \"{{$isoTimestamp}}\",\n  \"durationMinutes\": 45,\n  \"book\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('POST creates a session (201)', () => pm.response.to.have.status(201));",
+              "const created = pm.response.json();",
+              "pm.test('Server returns a generated string id', () => pm.expect(created.id).to.be.a('string').and.not.empty);",
+              "pm.collectionVariables.set('sessionId', created.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Read created session (GET by id)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}{{sessionsPath}}/{{sessionId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('GET by id returns 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returned id matches the created session', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('sessionId')))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Update session (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}{{sessionsPath}}/{{sessionId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated by Postman\",\n  \"subject\": \"Computer Science\",\n  \"startsAt\": \"{{$isoTimestamp}}\",\n  \"durationMinutes\": 45,\n  \"book\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('PUT updates the session (200)', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Delete session (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}{{sessionsPath}}/{{sessionId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('DELETE returns 200 or 204', () => pm.expect([200, 204]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Confirm deletion (GET collection)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}{{sessionsPath}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Final collection request returns 200', () => pm.response.to.have.status(200));",
+              "pm.test('Deleted record is absent', () => pm.expect(pm.response.json().some(item => item.id === pm.collectionVariables.get('sessionId'))).to.eql(false))"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://6b12dc87346a7b14ea757565.mockapi.io"
+    },
+    {
+      "key": "sessionsPath",
+      "value": "/sessions"
+    },
+    {
+      "key": "sessionId",
+      "value": ""
+    }
+  ]
+}
