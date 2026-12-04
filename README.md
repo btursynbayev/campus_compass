@@ -2,14 +2,23 @@
 
 Study Buddy helps a university student discover books for a course and turn them into a manageable study plan. This is a new final-project app concept, not a continuation of Lab 02.
 
-## Run the offline demo
+## Open and run the app
 
-Requirements: Flutter 3.50 or later and Dart 3.14 or later.
+Install Flutter (3.50 or later), Android Studio with an Android emulator, and VS Code with the Flutter and Dart extensions. From Terminal, reopen this project and fetch its packages:
 
 ```sh
+cd /Users/baxos/Desktop/campus_compass
+code .
 flutter pub get
+```
+
+Start an Android emulator in Android Studio Device Manager or VS Code device selector. Then run the reliable offline demo:
+
+```sh
 flutter run --dart-define=USE_FAKES=true
 ```
+
+For live APIs, use `flutter run --dart-define-from-file=env/prod.json`; this requires internet and the MockAPI service to be available. Confirm it before relying on live mode during a defence.
 
 On the sign-in screen, enter any email containing `@` and a password with at least four characters, for example `student@example.com` and `1234`. This is a local demo gate, not a real account. The token is saved securely so the demo opens signed in after restart. Fake study sessions reset after the app process closes; settings, photo and catalogue cache persist.
 
@@ -100,6 +109,4 @@ The app code, signed release build and emulator walkthrough are prepared. These 
 
 Track those checks in [`docs/release-checklist.md`](docs/release-checklist.md).
 
-For the defence, start with [`docs/defense_guide.md`](docs/defense_guide.md), then reproduce the parser trace using [`docs/trace.md`](docs/trace.md).
-Use [`docs/defense_drills.md`](docs/defense_drills.md) to practise likely timed code changes without AI.
 The current emulator walkthrough images are in [`docs/screenshots/`](docs/screenshots/README.md); re-capture release evidence on a physical phone before submission.

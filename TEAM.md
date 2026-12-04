@@ -26,7 +26,7 @@ No pair review or teammate PR is claimed. Ask the instructor which individual wo
 
 ## Contributions
 
-This is a one-student project request. Do not invent a second contributor, percentage, review, or commit. If the instructor approves solo work, attach the actual `git shortlog -sn` output and written exception here. The project folder currently has no `.git` directory, so no repository contribution history is available yet.
+This is a one-student project request. Do not invent a second contributor, percentage, review, or commit. The visible Git history is attributed to Tursunbayev Bakdaulet (`git shortlog -sn main`). Attach the written solo exception here when the instructor approves it.
 
 ## Decisions
 

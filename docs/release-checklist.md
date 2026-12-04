@@ -14,7 +14,7 @@ Record proof beside each item; leave a box unchecked until the student has verif
 | 8 | CRUD create, read, update, delete and expected 201/200-or-204 statuses work on the hosted service. | [ ] | Postman and device recording |
 | 9 | Camera permission grant, denial, permanent denial, settings return and cancel work on Android and iOS. | [ ] | real-device screenshots |
 | 10 | Token, theme, filter and photo survive a kill/relaunch. | [ ] | real-device recording |
-| 11 | About shows the final version/build, production mode and actual HTTPS host. | [ ] | `docs/screenshot_about_release.png` |
+| 11 | About shows the final version/build, production mode and actual HTTPS host. | [x] | `docs/screenshots/screenshot_about_release_emulator.png` (emulator capture) |
 | 12 | Release APK is signed with the student's key; key and `key.properties` are absent from Git history. | [x] | Signature verified; ignored signing files are absent from commit `95ad0cf` and the public repo. |
 | 13 | Obfuscated arm64 APK was installed on a real phone over mobile data. | [ ] | device/version note in `docs/` |
-| 14 | v1.0.0 and v1.1.0-or-later GitHub Releases each include the matching arm64 APK and archived symbols. | [ ] | release links and symbol archive paths |
+| 14 | v1.0.0 and v1.1.0-or-later GitHub Releases each include the matching arm64 APK and archived symbols. | [ ] | v1.1.0 is published at https://github.com/btursynbayev/campus_compass/releases/tag/v1.1.0; the original v1.0.0 build is missing. |
