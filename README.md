@@ -93,6 +93,7 @@ The app code, signed release build and emulator walkthrough are prepared. These 
 - take [the proposal](PROPOSAL.md) to the instructor and record approval or changes;
 - confirm the `sessions` resource fields and verify all CRUD operations in Postman; save the screenshots in the required evidence folder;
 - the confirmed ID `com.baxos.campuscompass` is configured for Android and iOS;
+- the public repository and v1.1.0 GitHub Release are published;
 - attach the instructor's written solo-work decision;
 - install the obfuscated release APK on a real phone over mobile data and save the About screenshot;
 - obtain the earlier v1.0.0 source/build before publishing its GitHub Release; the current workspace only contains v1.1.0;
